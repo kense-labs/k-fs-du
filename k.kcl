@@ -1,0 +1,10 @@
+package {
+    name = "fs_du"
+    version = "0.1.0"
+    license = "MIT"
+}
+dependencies {}
+dev_dependencies {}
+build { entry = "fs_du.k" output = "build" }
+test { directory = "tests" }
+verification { directory = "verification" }
