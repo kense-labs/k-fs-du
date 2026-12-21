@@ -3,8 +3,13 @@
 建议导入名为 `fs_du`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-disk_usage(input, options) -> Result
-du_diagnostic(error) -> Diagnostic
+disk_usage(root, max_depth, budget, out) -> i64
+disk_usage_shallow(root, budget, out) -> i64
+disk_usage_unlimited(root, max_depth, out) -> i64
+usage_total_entries(u) -> i64
+usage_add(dst, src)
+format_bytes(bytes, out)
+du_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

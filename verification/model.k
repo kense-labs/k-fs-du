@@ -15,5 +15,16 @@ fn main() {
             law(k, want, rc == 0, ok); k += 1;
         }
     } }
+    var u = fs_du::Usage { .. };
+    let rc_u = fs_du::disk_usage_unlimited(root, 1, u);
+    var acc = fs_du::Usage { .. };
+    fs_du::usage_add(acc, u);
+    var fmt: u8[>..] = [];
+    fs_du::format_bytes(1536, fmt);
+    let extra_ok = rc_u == 0 && fs_du::usage_total_entries(acc) == 5 && acc.bytes == 8 && fmt[..] == "1.5 KiB";
+    law(k, true, rc_u == 0, extra_ok); k += 1;
+    var sh = fs_du::Usage { .. };
+    let rc_s = fs_du::disk_usage_shallow(root, 8, sh);
+    law(k, false, rc_s == 0, rc_s == 3);
     assert(delete_file(a) && delete_file(b) && delete_file(link) && delete_dir(sub) && delete_dir(root));
 }

@@ -2,6 +2,14 @@
 
 All notable changes to `k-fs-du` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `usage_total_entries`, `usage_add`, `format_bytes`, `disk_usage_shallow`, and `disk_usage_unlimited` public helpers.
+
+### Changed
+- Reused directory listing and path buffers across traversal iterations in `disk_usage`.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
