@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `6ad33b384a9d1f31accf68408a05db837946d64b`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `e3c6010f9d4c5e3d757e551f4120c495f6d8be66`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为显式栈遍历可信静态目录，统计普通文件逻辑字节、文件、目录含根、符号链接及其他项，不跟随链接。深度或字节预算不足不提交结果。按路径计数，不按硬链接去重。路径最多 4095 字节，标准库换行分隔列表不支持文件名含换行。不计分配块或并发变化。
-- [独立判据及枚举](model.k) 生成 225 个观察值，期望为真的有 125 个，为假的有 100 个。
+- [独立判据及枚举](model.k) 生成 227 个观察值，期望为真的有 126 个，为假的有 101 个。
 - 输入边界为根目录和子目录分别放 0–4 字节文件及一个目录链接，枚举预算 0–8，核对精确求和、项数和失败目标保留。端到端另测循环链接、汉字、深度限制、非 root 权限和重放。
-- 契约文件 SHA-256 为 `6bafb0e976a93a3e7e9cd9e8bba3e24c607471fb53571d90decf9793b8a2e855`。
+- 契约文件 SHA-256 为 `47cfd429fc7fc00dff17c16bc78412707b8147f2cc7b86ff5c4488946053ba39`。
 
 ## 结果
 
 ```text
-states: 449 generated, 225 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=224 Evaluate=224
+states: 453 generated, 227 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=226 Evaluate=226
 VERDICT: PASS
-states: 451 generated, 226 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=225 Evaluate=225
+states: 455 generated, 228 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=227 Evaluate=227
 VERDICT: PASS
 ```
 
